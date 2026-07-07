@@ -1,0 +1,82 @@
+name: Create README Issue for OctoAcme Docs
+
+on:
+  push:
+    branches:
+      - 'copilot/add-readme-for-octoacme-docs'
+
+permissions:
+  issues: write
+  contents: write
+  actions: write
+
+jobs:
+  create_issue:
+    name: Create README Issue
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create issue using template
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh issue create \
+            --repo "$REPO" \
+            --title "[Process Doc Update]: README, Project Management Processes Summary, and Links for OctoAcme Project Management Docs" \
+            --label "documentation" \
+            --label "process improvement" \
+            --body "### Which process document do you want to update? (If this is a new document, select '<new document>')
+
+          \`<new document>\`
+
+          ### Summary of New Content
+
+          Create a README for the OctoAcme Project Management Docs that includes a brief summary of the project management processes used by OctoAcme and links to all documents in the \`docs\` folder.
+
+          **Proposed README:**
+
+          ## OctoAcme Project Management Docs
+
+          This repository contains the project management documentation for OctoAcme. OctoAcme follows a customer-first, iterative delivery approach to project management, with clear ownership and data-informed decisions at every stage. Projects are structured around five lifecycle phases: **Initiation**, **Planning**, **Execution**, **Release**, and **Close & Retrospective**. Each phase is supported by dedicated process documents that guide teams from project kickoff through delivery and continuous improvement.
+
+          ### Project Management Processes Summary
+
+          - **Project Management Overview**: Introduces the OctoAcme approach to running projects, including core roles (PM, PdM, Developers, QA, Stakeholders), key artifacts (Project Charter, Roadmap, Sprint Backlog, Risk Register), and the communication cadence.
+          - **Project Initiation**: Defines the initial steps to validate and authorize work, align stakeholders, and create a lightweight plan before execution begins.
+          - **Project Planning**: Covers how to turn an approved initiative into an actionable plan and backlog for delivery, including scope definition, milestones, and dependencies.
+          - **Execution & Tracking**: Provides guidance for managing day-to-day execution, tracking progress toward milestones, and keeping the team aligned during delivery.
+          - **Risk Management & Communication**: Explains how to identify, manage, and communicate risks and dependencies throughout the project lifecycle.
+          - **Release & Deployment**: Standardizes how OctoAcme releases features to production to reduce risk and improve observability.
+          - **Retrospective & Continuous Improvement**: Captures learnings from each project and converts them into actionable improvements for future iterations.
+          - **Roles & Personas**: Defines typical roles and responsibilities used across OctoAcme project docs and exercises.
+
+          ### Links to All Docs
+
+          - [OctoAcme Project Management Overview](docs/octoacme-project-management-overview.md)
+          - [OctoAcme Project Initiation Guide](docs/octoacme-project-initiation.md)
+          - [OctoAcme Project Planning](docs/octoacme-project-planning.md)
+          - [OctoAcme Execution & Tracking](docs/octoacme-execution-and-tracking.md)
+          - [OctoAcme Risk Management & Communication](docs/octoacme-risks-and-communication.md)
+          - [OctoAcme Release & Deployment Guide](docs/octoacme-release-and-deployment.md)
+          - [OctoAcme Retrospective & Continuous Improvement](docs/octoacme-retrospective-and-continuous-improvement.md)
+          - [OctoAcme Roles & Personas](docs/octoacme-roles-and-personas.md)
+
+          ### Why is this update needed?
+
+          The \`docs\` folder contains eight project management process documents but lacks a README to orient new team members. A README with a summary of OctoAcme's project management processes and links to all docs will make the documentation discoverable and easy to navigate for new contributors and stakeholders.
+
+          ### Suggested Content (optional)
+
+          See the Summary of New Content section above for the full proposed README structure including the processes summary and links.
+
+          ### Acceptance Criteria
+
+          - [x] Content aligns with existing process docs
+          - [x] Update improves clarity or closes a documented gap
+          - [x] Proposed content has been reviewed with stakeholders (if needed)"
+
+      - name: Disable this workflow after running
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow disable "Create README Issue for OctoAcme Docs"
